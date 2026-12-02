@@ -23,6 +23,7 @@
       <a href="#about">Обо мне</a>
       <a href="#games">Игры</a>
       <a href="#links">Ссылки</a>
+      <a href="#feedback">Написать</a>
       <a href="https://byzichka.github.io/amacorpse-site/" target="_blank" rel="noopener noreferrer">Сайт</a>
     </nav>
   </header>
@@ -104,6 +105,43 @@
           <span>Канал и новости</span>
         </a>
       </div>
+    </section>
+
+    <section class="feedback page-width" id="feedback">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">обратная связь</p>
+          <h2>Есть идея? <span>Напиши!</span></h2>
+        </div>
+      </div>
+      <form class="feedback-form" data-endpoint="https://young-poetry-aec1.byzichka21.workers.dev" novalidate>
+        <div class="feedback-fields">
+          <label>
+            <span>О чём хочешь написать?</span>
+            <select name="category" required>
+              <option value="Предложение">Предложение</option>
+              <option value="Вопрос">Вопрос</option>
+              <option value="Идея">Идея</option>
+              <option value="Про стримы">Про стримы</option>
+              <option value="Другое">Другое</option>
+            </select>
+          </label>
+          <label>
+            <span>Твоё имя или ник <small>(необязательно)</small></span>
+            <input name="name" type="text" maxlength="80" autocomplete="nickname" placeholder="Как к тебе обращаться?">
+          </label>
+          <label class="feedback-message">
+            <span>Сообщение</span>
+            <textarea name="message" rows="5" maxlength="2000" required placeholder="Напиши всё, чем хочешь поделиться..." aria-describedby="feedback-note"></textarea>
+          </label>
+        </div>
+        <div class="feedback-actions">
+          <p id="feedback-note">Не указывай пароли и другие личные данные.</p>
+          <button type="submit">Отправить сообщение <span aria-hidden="true">↗</span></button>
+        </div>
+        <p class="feedback-status" role="status" aria-live="polite"></p>
+        <label class="feedback-trap" aria-hidden="true">Оставь это поле пустым<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+      </form>
     </section>
   </main>
 
