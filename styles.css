@@ -541,6 +541,7 @@ blockquote { margin: 11px 0 18px; font-size: clamp(32px, 4vw, 45px); letter-spac
 .social-links a:nth-child(2) { background: radial-gradient(circle at 95% 5%, #45d6c333, transparent 36%), #1e3940; }
 .social-links a:nth-child(3) { background: radial-gradient(circle at 95% 5%, #a784dc44, transparent 36%), #292941; }
 .social-links a:nth-child(4) { background: radial-gradient(circle at 95% 5%, #55bde044, transparent 36%), #1e3545; }
+.social-links a:nth-child(5) { background: radial-gradient(circle at 95% 5%, #1ed76033, transparent 36%), #18352b; }
 .social-links a:hover {
   transform: translateY(-4px);
   border-color: #ffffff55;
@@ -577,6 +578,7 @@ blockquote { margin: 11px 0 18px; font-size: clamp(32px, 4vw, 45px); letter-spac
 .social-links a:nth-child(2) svg { color: #c7d1d8; }
 .social-links a:nth-child(3) svg { color: #5865f2; }
 .social-links a:nth-child(4) svg { color: #26a5e4; }
+.social-links a:nth-child(5) svg { color: #1ed760; }
 
 @media (max-width: 760px) {
   .social-links a:first-child { grid-column: auto; }
@@ -717,7 +719,7 @@ body {
 
 .collaboration { padding-block: 0 100px; }
 .collaboration .section-title { margin-bottom: 28px; }
-.collaboration .section-title h2 span { color: var(--rose); }
+.collaboration .section-title h2 span { color: inherit; }
 .collaboration-card {
   display: flex;
   align-items: center;
