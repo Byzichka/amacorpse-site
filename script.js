@@ -2,7 +2,6 @@ const menuButton = document.querySelector(".menu-button");
 const navigation = document.querySelector("#navigation");
 const year = document.querySelector("#year");
 const age = document.querySelector("#age");
-const feedbackForm = document.querySelector(".feedback-form");
 
 if (year) {
   year.textContent = String(new Date().getFullYear());
@@ -49,59 +48,5 @@ if (menuButton && navigation) {
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closeMenu();
-  });
-}
-
-if (feedbackForm instanceof HTMLFormElement) {
-  const feedbackStatus = feedbackForm.querySelector(".feedback-status");
-  const submitButton = feedbackForm.querySelector('button[type="submit"]');
-
-  feedbackForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
-
-    if (!(feedbackStatus instanceof HTMLElement) || !(submitButton instanceof HTMLButtonElement)) return;
-
-    const endpoint = feedbackForm.dataset.endpoint?.trim();
-    if (!endpoint) {
-      feedbackStatus.textContent = "Форма пока настраивается. Попробуй написать позже.";
-      feedbackStatus.dataset.state = "error";
-      return;
-    }
-
-    if (!feedbackForm.reportValidity()) return;
-
-    const formData = new FormData(feedbackForm);
-    const payload = {
-      category: formData.get("category"),
-      name: formData.get("name"),
-      message: formData.get("message"),
-      website: formData.get("website"),
-    };
-
-    submitButton.disabled = true;
-    feedbackStatus.textContent = "Отправляем сообщение…";
-    feedbackStatus.dataset.state = "pending";
-
-    try {
-      const response = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-
-      if (!response.ok) {
-        throw new Error(`Feedback request failed with status ${response.status}`);
-      }
-
-      feedbackForm.reset();
-      feedbackStatus.textContent = "Спасибо! Сообщение отправлено.";
-      feedbackStatus.dataset.state = "success";
-    } catch (error) {
-      console.error("Could not send feedback", error);
-      feedbackStatus.textContent = "Не получилось отправить сообщение. Попробуй ещё раз позже.";
-      feedbackStatus.dataset.state = "error";
-    } finally {
-      submitButton.disabled = false;
-    }
   });
 }

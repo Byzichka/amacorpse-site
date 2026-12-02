@@ -715,67 +715,47 @@ body {
   body { background-attachment: scroll, scroll; }
 }
 
-.feedback { padding-block: 0 100px; }
-.feedback .section-title { margin-bottom: 28px; }
-.feedback .section-title h2 span { color: var(--rose); }
-.feedback-form {
-  padding: clamp(22px, 4vw, 40px);
-  border: 1px solid #ffffff1a;
-  border-radius: 12px;
-  background: #17232cdd;
-  backdrop-filter: blur(12px);
-}
-.feedback-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.feedback-fields label { display: grid; gap: 9px; color: #dce5e9; font-size: 13px; }
-.feedback-fields label span small { color: var(--muted); font-size: 11px; }
-.feedback-message { grid-column: 1 / -1; }
-.feedback-fields input,
-.feedback-fields select,
-.feedback-fields textarea {
-  width: 100%;
-  min-height: 48px;
-  padding: 13px 15px;
-  border: 1px solid #ffffff24;
-  border-radius: 7px;
-  background: #111821c9;
-  color: var(--ink);
-  font: inherit;
-}
-.feedback-fields textarea { min-height: 140px; resize: vertical; }
-.feedback-fields input::placeholder,
-.feedback-fields textarea::placeholder { color: #91a1ab; }
-.feedback-fields input:focus-visible,
-.feedback-fields select:focus-visible,
-.feedback-fields textarea:focus-visible,
-.feedback-actions button:focus-visible { outline: 2px solid #d6fa59; outline-offset: 3px; }
-.feedback-actions { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 20px; }
-.feedback-actions p { margin: 0; color: var(--muted); font-size: 12px; }
-.feedback-actions button {
-  display: inline-flex;
+.collaboration { padding-block: 0 100px; }
+.collaboration .section-title { margin-bottom: 28px; }
+.collaboration .section-title h2 span { color: var(--rose); }
+.collaboration-card {
+  display: flex;
   align-items: center;
-  gap: 18px;
-  min-height: 48px;
-  padding: 0 20px;
-  border: 0;
-  border-radius: 7px;
-  background: var(--rose);
-  color: #111821;
-  font: 600 13px var(--sans);
-  cursor: pointer;
-  transition: opacity .2s ease, transform .2s ease;
+  justify-content: space-between;
+  min-height: 190px;
+  padding: clamp(24px, 4vw, 42px);
+  border: 1px solid #55bde044;
+  border-radius: 12px;
+  background: radial-gradient(circle at 85% 20%, #55bde044, transparent 28%), #1e3545;
+  color: #f2f6f7;
+  text-decoration: none;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
-.feedback-actions button:hover:not(:disabled) { transform: translateY(-2px); }
-.feedback-actions button:disabled { cursor: wait; opacity: .65; }
-.feedback-status { min-height: 20px; margin: 15px 0 0; font-size: 13px; }
-.feedback-status[data-state="success"] { color: #9bd486; }
-.feedback-status[data-state="error"] { color: #ff9a9a; }
-.feedback-status[data-state="pending"] { color: var(--muted); }
-.feedback-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.collaboration-card:hover {
+  transform: translateY(-4px);
+  border-color: #55bde088;
+  box-shadow: 0 12px 28px #00000038;
+}
+.collaboration-card p { margin: 0 0 8px; color: #9fc8d8; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
+.collaboration-card h3 { margin: 0 0 12px; font-size: clamp(28px, 4vw, 44px); }
+.collaboration-card div > span { color: #b7c5cc; font-size: 13px; }
+.collaboration-arrow {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  flex: 0 0 auto;
+  border: 1px solid #ffffff22;
+  border-radius: 50%;
+  background: #ffffff12;
+  font-size: 22px;
+  transition: transform .2s ease;
+}
+.collaboration-card:hover .collaboration-arrow { transform: translate(3px, -3px); }
+.collaboration-card:focus-visible { outline: 2px solid #55bde0; outline-offset: 4px; }
 
 @media (max-width: 600px) {
-  .feedback { padding-bottom: 70px; }
-  .feedback-fields { grid-template-columns: 1fr; gap: 16px; }
-  .feedback-message { grid-column: auto; }
-  .feedback-actions { align-items: stretch; flex-direction: column; }
-  .feedback-actions button { justify-content: space-between; }
+  .collaboration { padding-bottom: 70px; }
+  .collaboration-card { min-height: 175px; }
+  .collaboration-arrow { width: 44px; height: 44px; }
 }

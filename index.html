@@ -23,7 +23,7 @@
       <a href="#about">Обо мне</a>
       <a href="#games">Игры</a>
       <a href="#links">Ссылки</a>
-      <a href="#feedback">Написать</a>
+      <a href="#collaboration">Сотрудничество</a>
       <a href="https://byzichka.github.io/amacorpse-site/" target="_blank" rel="noopener noreferrer">Сайт</a>
     </nav>
   </header>
@@ -32,7 +32,7 @@
     <section class="profile page-width" id="about">
       <div class="profile-heading">
         <div class="profile-identity">
-          <p class="eyebrow profile-kicker"><span class="kicker-symbol" aria-hidden="true">▰</span>самая милая стримерша<span class="kicker-index">/ 01</span></p>
+          <p class="eyebrow profile-kicker"><span class="kicker-symbol" aria-hidden="true">▰</span>самая добрая стримерша<span class="kicker-index">/ 01</span></p>
           <h1>Амалия</h1>
           <p class="profile-location"><span aria-hidden="true"></span>Днепр, Украина</p>
         </div>
@@ -107,41 +107,21 @@
       </div>
     </section>
 
-    <section class="feedback page-width" id="feedback">
+    <section class="collaboration page-width" id="collaboration">
       <div class="section-title">
         <div>
-          <p class="eyebrow">обратная связь</p>
-          <h2>Есть идея? <span>Напиши!</span></h2>
+          <p class="eyebrow">сотрудничество и вопросы</p>
+          <h2>Есть предложение или <span>вопрос?</span></h2>
         </div>
       </div>
-      <form class="feedback-form" data-endpoint="https://young-poetry-aec1.byzichka21.workers.dev" novalidate>
-        <div class="feedback-fields">
-          <label>
-            <span>О чём хочешь написать?</span>
-            <select name="category" required>
-              <option value="Предложение">Предложение</option>
-              <option value="Вопрос">Вопрос</option>
-              <option value="Идея">Идея</option>
-              <option value="Про стримы">Про стримы</option>
-              <option value="Другое">Другое</option>
-            </select>
-          </label>
-          <label>
-            <span>Твоё имя или ник <small>(необязательно)</small></span>
-            <input name="name" type="text" maxlength="80" autocomplete="nickname" placeholder="Как к тебе обращаться?">
-          </label>
-          <label class="feedback-message">
-            <span>Сообщение</span>
-            <textarea name="message" rows="5" maxlength="2000" required placeholder="Напиши всё, чем хочешь поделиться..." aria-describedby="feedback-note"></textarea>
-          </label>
+      <a class="collaboration-card" href="https://t.me/amacorpse_bot" target="_blank" rel="noopener noreferrer" aria-label="Написать Амалии в Telegram">
+        <div>
+          <p>Telegram-бот</p>
+          <h3>@amacorpse_bot</h3>
+          <span>Написать в Telegram</span>
         </div>
-        <div class="feedback-actions">
-          <p id="feedback-note">Не указывай пароли и другие личные данные.</p>
-          <button type="submit">Отправить сообщение <span aria-hidden="true">↗</span></button>
-        </div>
-        <p class="feedback-status" role="status" aria-live="polite"></p>
-        <label class="feedback-trap" aria-hidden="true">Оставь это поле пустым<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
-      </form>
+        <span class="collaboration-arrow" aria-hidden="true">↗</span>
+      </a>
     </section>
   </main>
 
