@@ -396,7 +396,7 @@ blockquote { margin: 11px 0 18px; font-size: clamp(32px, 4vw, 45px); letter-spac
   letter-spacing: -.04em;
 }
 .section-title h2 span { color: var(--rose); }
-.game-grid { grid-template-columns: 1.08fr .92fr; gap: 22px; }
+.game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
 .game-art {
   border: 2px solid #bec7cd;
   background-blend-mode: multiply;
@@ -453,10 +453,14 @@ blockquote { margin: 11px 0 18px; font-size: clamp(32px, 4vw, 45px); letter-spac
   .profile-facts > div:nth-child(3) { min-height: 76px; }
   .profile-facts dd { font-size: 17px; }
   .games { padding-block: 60px 70px; }
-  .game-grid { grid-template-columns: 1fr; gap: 26px; }
+  .game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .game-card:first-child { grid-row: auto; }
-  .game-art, .game-card:first-child .game-art { height: 210px; }
+  .game-art, .game-card:first-child .game-art { height: auto; }
   .socials { padding-bottom: 60px; }
+}
+
+@media (max-width: 480px) {
+  .game-grid { grid-template-columns: 1fr; gap: 26px; }
 }
 
 .profile-heading {
@@ -804,8 +808,17 @@ body {
 .game-card .game-category,
 .game-card:nth-child(1) .game-category,
 .game-card:nth-child(2) .game-category { color: #b79a68; }
-.game-art { border-color: #504332; }
-.game-art img { filter: sepia(.58) saturate(.72) brightness(.78); }
+.game-art {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-color: #504332;
+}
+.game-art img {
+  height: 100%;
+  object-fit: cover;
+  filter: none;
+}
 .minecraft-art {
   border-color: #615238;
   background-color: #30271b;
