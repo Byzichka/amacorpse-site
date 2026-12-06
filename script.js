@@ -2,6 +2,25 @@ const menuButton = document.querySelector(".menu-button");
 const navigation = document.querySelector("#navigation");
 const year = document.querySelector("#year");
 const age = document.querySelector("#age");
+const pageLoader = document.querySelector(".page-loader");
+
+if (pageLoader) {
+  const hideLoader = () => {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    window.setTimeout(() => {
+      pageLoader.classList.add("is-hidden");
+      document.body.classList.remove("is-loading");
+      pageLoader.setAttribute("aria-hidden", "true");
+    }, reduceMotion ? 100 : 850);
+  };
+
+  if (document.readyState === "complete") {
+    hideLoader();
+  } else {
+    window.addEventListener("load", hideLoader, { once: true });
+  }
+}
 
 if (year) {
   year.textContent = String(new Date().getFullYear());

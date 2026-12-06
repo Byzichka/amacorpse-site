@@ -878,3 +878,97 @@ body {
   border-color: #c9b58e33;
   background: #d4b77a12;
 }
+
+body.is-loading {
+  overflow: hidden;
+}
+.page-loader {
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background:
+    radial-gradient(circle at 50% 45%, #3b3020 0, #17140f 42%, #0d0b08 100%);
+  transition: opacity .65s ease, visibility .65s ease;
+}
+.page-loader.is-hidden {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.loader-mark {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #c3a36a55;
+  border-radius: 50%;
+  animation: loader-enter .75s cubic-bezier(.22, 1, .36, 1) both;
+}
+.loader-symbol {
+  position: relative;
+  z-index: 1;
+  color: #c3a36a;
+  font: 600 52px/1 var(--sans);
+  animation: loader-pulse 1.4s ease-in-out infinite;
+}
+.loader-ring {
+  position: absolute;
+  inset: -8px;
+  border: 1px solid transparent;
+  border-top-color: #c3a36a;
+  border-right-color: #c3a36a88;
+  border-radius: 50%;
+  animation: loader-spin 1.15s linear infinite;
+}
+.loader-name {
+  color: #eee5d4;
+  font: 600 16px var(--sans);
+  letter-spacing: .16em;
+  text-transform: lowercase;
+  animation: loader-enter .75s .12s cubic-bezier(.22, 1, .36, 1) both;
+}
+.loader-line {
+  width: 150px;
+  height: 2px;
+  overflow: hidden;
+  background: #c3a36a22;
+}
+.loader-line span {
+  display: block;
+  width: 48%;
+  height: 100%;
+  background: #c3a36a;
+  animation: loader-progress 1.2s ease-in-out infinite;
+}
+@keyframes loader-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes loader-pulse {
+  50% { text-shadow: 0 0 18px #c3a36a88; transform: scale(.94); }
+}
+@keyframes loader-enter {
+  from { opacity: 0; transform: translateY(12px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes loader-progress {
+  0% { transform: translateX(-110%); }
+  50% { transform: translateX(110%); }
+  100% { transform: translateX(220%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loader-ring,
+  .loader-symbol,
+  .loader-line span {
+    animation-duration: .01ms;
+    animation-iteration-count: 1;
+  }
+  .page-loader {
+    transition-duration: .01ms;
+  }
+}
